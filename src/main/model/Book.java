@@ -1,9 +1,9 @@
 package model;
 
-public class Sample {
+public class Book {
     int other;
 
-    public Sample() {
+    public Book() {
         other = 4;
     }
 }
