@@ -2,13 +2,16 @@
 
 - The `Library Management System` will help users organize and manage their book collections. It allows users to add `new books`, `search for specific books by title or author`, and `track whether books are available or loaned out`. Users can borrow and return books, and the system will display a list of all books currently available in the library.
 
-- This project can be useful for `librarians` or anyone `who manages a personal or small library`. It was interesting to me because it solves the real-world problem of tracking books and their availability. It also provides a great way for people who love reading or organizing books to practice coding and design useful tools.
+- This project can be useful for `librarians` or anyone `who manages a personal or small library`. It was interesting to me because it solves the real-world problem of `tracking books` and their `availability`. It also provides a great way for people who love reading or organizing books to practice coding and design useful tools.
 
-## A subtitle
+## User adding
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+**X:** *Book*
 
-An example of text with **bold** and *italic* fonts.  
+**Y:** *Library*
+
+## User Stories
+
+- As a user, I want to add a book to the library's collection, including title, author, and genre.*(X and Y story)*
+- As a user, I want to view a list of available books.*(User viewing a list of items)*
+- As a user, I want to check out or return a book, marking its availability status.
