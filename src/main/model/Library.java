@@ -1,4 +1,5 @@
 package model;
+import java.util.ArrayList;
 
 /*
  * Represents a collection of books in the library.
@@ -6,5 +7,79 @@ package model;
  * and manage book borrowing and returning.
  */
 public class Library {
-    
+    private ArrayList<Book> books; // collection of books in the library
+
+    /**
+     * Constructs a new library with an empty collection of books.
+     * 
+     * REQUIRES: None
+     * EFFECTS: initializes the library with an empty list of books.
+     */
+    public Library() {
+        
+    }
+
+    /**
+     * Adds a new book to the library's collection.
+     * 
+     * MODIFIES: this
+     * EFFECTS: the given book is added to the library's collection.
+     */
+    public void addBook(Book book) {
+
+    }
+
+     /**
+     * Returns a list of books that are currently available (not borrowed).
+     * 
+     * EFFECTS: returns a list of books that are not currently borrowed.
+     * 
+     * return a list of available books
+     */
+    public ArrayList<Book> getAvailableBooks() {
+        return null;
+    }
+
+    /**
+     * Searches for a book by its title.
+     * 
+     * REQUIRES: title is a non-empty string
+     * EFFECTS: 
+     * - returns the book with the given title if it exists;
+     * - returns null if no such book is found.
+     * 
+     * @param title the title of the book to search for
+     * @return the book if found, otherwise null
+     */
+    public Book searchBookByTitle(String title) {
+        return null;
+    }
+
+    /**
+     * Borrows a book from the library by its title.
+     * 
+     * REQUIRES: title is a non-empty string
+     * MODIFIES: the borrowed status of the book
+     * EFFECTS: 
+     * - marks the book with the given title as borrowed if available;
+     * - returns true if the book was successfully borrowed, false if the book 
+     *   is already borrowed or not found.
+     */
+    public boolean borrowBook(String title) {
+        return false;
+    }
+
+    /**
+     * Returns a book to the library by its title.
+     * 
+     * REQUIRES: title is a non-empty string
+     * MODIFIES: the borrowed status of the book
+     * EFFECTS: 
+     * - marks the book with the given title as returned if it was borrowed;
+     * - returns true if the book was successfully returned, false if the book 
+     *   was not borrowed or not found.
+     */
+    public boolean returnBook(String title) {
+        return false;
+    }
 }
