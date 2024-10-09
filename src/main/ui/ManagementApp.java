@@ -71,4 +71,23 @@ public class ManagementApp {
         System.out.println("q - Quit");
     }
 
+    /**
+     * Prompts the user to add a new book to the library.
+     * 
+     * REQUIRES: the user inputs non-empty strings for title, author, and genre.
+     * MODIFIES: this
+     * EFFECTS: adds a new book to the library based on user input and prints a success message.
+     */
+    private void addBook() {
+        System.out.print("Enter book title: ");
+        String title = input.next();
+        System.out.print("Enter book author: ");
+        String author = input.next();
+        System.out.print("Enter book genre: ");
+        String genre = input.next();
+
+        Book newBook = new Book(title, author, genre);
+        library.addBook(newBook);
+        System.out.println("Book added successfully.");
+    }
 }
