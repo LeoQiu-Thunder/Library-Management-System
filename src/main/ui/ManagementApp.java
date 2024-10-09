@@ -55,4 +55,20 @@ public class ManagementApp {
             }
         }
     }
+
+    /**
+     * Displays the menu of options to the user.
+     * 
+     * EFFECTS: prints a menu of actions that the user can select.
+     */
+    private void displayMenu() {
+        System.out.println("\nLibrary Management System Control Keywords:");
+        System.out.println("1 - Add a new book");
+        System.out.println("2 - View available books");
+        System.out.println("3 - Borrow a book");
+        System.out.println("4 - Return a book");
+        System.out.println("5 - Search for a book");
+        System.out.println("q - Quit");
+    }
+
 }
