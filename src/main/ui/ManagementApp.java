@@ -32,19 +32,19 @@ public class ManagementApp {
             String command = input.nextLine();
 
             switch (command.toLowerCase()) {
-                case "1":
+                case "a":
                     addBook();
                     break;
-                case "2":
+                case "v":
                     viewAvailableBooks();
                     break;
-                case "3":
+                case "b":
                     borrowBook();
                     break;
-                case "4":
+                case "r":
                     returnBook();
                     break;
-                case "5":
+                case "s":
                     searchBook();
                     break;
                 case "q":
@@ -63,11 +63,11 @@ public class ManagementApp {
      */
     private void displayMenu() {
         System.out.println("\nLibrary Management System Control Keywords:");
-        System.out.println("1 - Add a new book");
-        System.out.println("2 - View available books");
-        System.out.println("3 - Borrow a book");
-        System.out.println("4 - Return a book");
-        System.out.println("5 - Search for a book");
+        System.out.println("a - Add a new book");
+        System.out.println("v - View available books");
+        System.out.println("b - Borrow a book");
+        System.out.println("r - Return a book");
+        System.out.println("s - Search for a book");
         System.out.println("q - Quit");
     }
 
@@ -90,4 +90,6 @@ public class ManagementApp {
         library.addBook(newBook);
         System.out.println("Book added successfully.");
     }
+
+
 }
