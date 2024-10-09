@@ -1,5 +1,14 @@
 package ui;
 
-public class ManagementApp {
+import model.Book;
+import model.Library;
 
+import java.util.Scanner;
+
+// Library management Application
+public class ManagementApp {
+    
+    public ManagementApp(){
+
+    }
 }
