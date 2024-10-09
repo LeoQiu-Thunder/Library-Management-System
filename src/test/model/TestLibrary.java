@@ -32,12 +32,13 @@ public class TestLibrary {
 
     @Test
     void testConstructor() {
-        assertEquals(0, library.getAvailableBooks());
+        library = new Library();
+        assertEquals(0, library.getAvailableBooks().size());
     }
 
     @Test
     void testAddBook() {
-        assertEquals(3, library.getAvailableBooks());
+        assertEquals(3, library.getAvailableBooks().size());
     }
 
     @Test
