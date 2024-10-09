@@ -10,9 +10,9 @@ public class ManagementApp {
 
     private Library library;
     private Scanner input;
-    
-    //EFFECTS: initializes the library and scanner, and runs the application.
-    public ManagementApp(){
+
+    // EFFECTS: initializes the library and scanner, and runs the application.
+    public ManagementApp() {
 
         library = new Library();
         input = new Scanner(System.in);
@@ -22,7 +22,8 @@ public class ManagementApp {
     /**
      * Runs the library management system.
      * 
-     * EFFECTS: runs the console-based library management system, continuously prompting
+     * EFFECTS: runs the console-based library management system, continuously
+     * prompting
      * the user to select actions until they choose to quit.
      */
     public void run() {
@@ -76,7 +77,8 @@ public class ManagementApp {
      * 
      * REQUIRES: the user inputs non-empty strings for title, author, and genre.
      * MODIFIES: this
-     * EFFECTS: adds a new book to the library based on user input and prints a success message.
+     * EFFECTS: adds a new book to the library based on user input and prints a
+     * success message.
      */
     private void addBook() {
         System.out.print("Enter book title: ");
@@ -89,6 +91,20 @@ public class ManagementApp {
         Book newBook = new Book(title, author, genre);
         library.addBook(newBook);
         System.out.println("Book added successfully.");
+    }
+
+    /**
+     * Displays the list of available (not borrowed) books.
+     * 
+     * EFFECTS: prints the titles, authors, and genres of available books in the
+     * library.
+     */
+    private void viewAvailableBooks() {
+        System.out.println("Available books:");
+        for (int i = 0; i < library.getAvailableBooks().size(); i++) {
+            Book book = library.getAvailableBooks().get(i);
+            System.out.println(book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() );
+        }
     }
 
 
