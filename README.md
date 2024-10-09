@@ -15,3 +15,4 @@
 - As a user, I want to add a book to the library's collection, including title, author, and genre.*(X and Y story)*
 - As a user, I want to view a list of available books.*(User viewing a list of items)*
 - As a user, I want to check out or return a book, marking its availability status.
+- As a user, I want to search for books by title, author, or genre so that I can quickly find the book I am looking for.
