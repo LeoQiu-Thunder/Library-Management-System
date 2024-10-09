@@ -78,6 +78,7 @@ public class Library {
     public boolean borrowBook(String title) {
         Book book = searchBookByTitle(title);
         if(book != null && !book.isBorrowed()){
+            book.borrowBook();
             return true;
         }
         return false;
@@ -96,6 +97,7 @@ public class Library {
     public boolean returnBook(String title) {
         Book book = searchBookByTitle(title);
         if(book != null && book.isBorrowed()){
+            book.returnBook();
             return true;
         }
         return false;
