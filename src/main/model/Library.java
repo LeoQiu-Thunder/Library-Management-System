@@ -30,7 +30,7 @@ public class Library {
         this.books.add(book);
     }
 
-     /**
+    /**
      * Returns a list of books that are currently available (not borrowed).
      * 
      * EFFECTS: returns a list of books that are not currently borrowed.
@@ -39,8 +39,8 @@ public class Library {
      */
     public ArrayList<Book> getAvailableBooks() {
         ArrayList<Book> avaliableBooks = new ArrayList<>();
-        for(Book book : books){
-            if(!book.isBorrowed()){
+        for (Book book : books) {
+            if (!book.isBorrowed()) {
                 avaliableBooks.add(book);
             }
         }
@@ -51,13 +51,13 @@ public class Library {
      * Searches for a book by its title.
      * 
      * REQUIRES: title is a non-empty string
-     * EFFECTS: 
+     * EFFECTS:
      * - returns the book with the given title if it exists;
      * - returns null if no such book is found.
      */
     public Book searchBookByTitle(String title) {
-        for(Book book : books){
-            if(book.getTitle().equals(title)){
+        for (Book book : books) {
+            if (book.getTitle().equals(title)) {
                 return book;
             }
         }
@@ -69,14 +69,14 @@ public class Library {
      * 
      * REQUIRES: title is a non-empty string
      * MODIFIES: the borrowed status of the book
-     * EFFECTS: 
+     * EFFECTS:
      * - marks the book with the given title as borrowed if available;
-     * - returns true if the book was successfully borrowed, false if the book 
-     *   is already borrowed or not found.
+     * - returns true if the book was successfully borrowed, false if the book
+     * is already borrowed or not found.
      */
     public boolean borrowBook(String title) {
         Book book = searchBookByTitle(title);
-        if(book != null && !book.isBorrowed()){
+        if (book != null && !book.isBorrowed()) {
             book.borrowBook();
             return true;
         }
@@ -88,14 +88,14 @@ public class Library {
      * 
      * REQUIRES: title is a non-empty string
      * MODIFIES: the borrowed status of the book
-     * EFFECTS: 
+     * EFFECTS:
      * - marks the book with the given title as returned if it was borrowed;
-     * - returns true if the book was successfully returned, false if the book 
-     *   was not borrowed or not found.
+     * - returns true if the book was successfully returned, false if the book
+     * was not borrowed or not found.
      */
     public boolean returnBook(String title) {
         Book book = searchBookByTitle(title);
-        if(book != null && book.isBorrowed()){
+        if (book != null && book.isBorrowed()) {
             book.returnBook();
             return true;
         }
