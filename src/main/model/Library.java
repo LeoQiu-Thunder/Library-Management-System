@@ -1,4 +1,6 @@
 package model;
+import static org.junit.jupiter.api.Assumptions.abort;
+
 import java.util.ArrayList;
 
 /*
@@ -16,7 +18,7 @@ public class Library {
      * EFFECTS: initializes the library with an empty list of books.
      */
     public Library() {
-        
+        books = new ArrayList<>();
     }
 
     /**
@@ -26,7 +28,7 @@ public class Library {
      * EFFECTS: the given book is added to the library's collection.
      */
     public void addBook(Book book) {
-
+        this.books.add(book);
     }
 
      /**
@@ -37,7 +39,13 @@ public class Library {
      * return a list of available books
      */
     public ArrayList<Book> getAvailableBooks() {
-        return null;
+        ArrayList<Book> avaliableBooks = new ArrayList<>();
+        for(Book book : books){
+            if(!book.isBorrowed()){
+                avaliableBooks.add(book);
+            }
+        }
+        return avaliableBooks;
     }
 
     /**
@@ -49,6 +57,11 @@ public class Library {
      * - returns null if no such book is found.
      */
     public Book searchBookByTitle(String title) {
+        for(Book book : books){
+            if(book.getTitle().equals(title)){
+                return book;
+            }
+        }
         return null;
     }
 
@@ -63,6 +76,10 @@ public class Library {
      *   is already borrowed or not found.
      */
     public boolean borrowBook(String title) {
+        Book book = searchBookByTitle(title);
+        if(book != null && !book.isBorrowed()){
+            return true;
+        }
         return false;
     }
 
@@ -77,6 +94,10 @@ public class Library {
      *   was not borrowed or not found.
      */
     public boolean returnBook(String title) {
+        Book book = searchBookByTitle(title);
+        if(book != null && book.isBorrowed()){
+            return true;
+        }
         return false;
     }
 }
