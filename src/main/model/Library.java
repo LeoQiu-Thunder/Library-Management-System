@@ -47,9 +47,6 @@ public class Library {
      * EFFECTS: 
      * - returns the book with the given title if it exists;
      * - returns null if no such book is found.
-     * 
-     * @param title the title of the book to search for
-     * @return the book if found, otherwise null
      */
     public Book searchBookByTitle(String title) {
         return null;
