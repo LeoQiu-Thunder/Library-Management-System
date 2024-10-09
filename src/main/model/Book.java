@@ -15,9 +15,8 @@ public class Book {
      * Constructs a new book with the given title, author, and genre.
      * 
      * REQUIRES: title, author, and genre are non-empty strings
-     * EFFECTS: 
-     * - the book's title, author, and genre are set to the given values;
-     * - the book's initial availability status is set to not borrowed.
+     * EFFECTS: the book's title, author, and genre are set to the given values;
+     * the book's initial availability status is set to not borrowed.
      * 
      * @param title the title of the book
      * @param author the author of the book
