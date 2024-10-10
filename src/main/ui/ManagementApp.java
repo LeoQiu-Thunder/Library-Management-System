@@ -149,8 +149,12 @@ public class ManagementApp {
 
         System.out.print("Enter the title of the book you are searching for: ");
         String title = input.nextLine();
+
+        Book book = library.searchBookByTitle(title);
+        if (book != null){
+            System.out.println("Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+        } else {
+            System.out.println("Book not found.");
+        }
     }
-
-
-
 }
