@@ -27,7 +27,7 @@ public class ManagementApp {
      * the user to select actions until they choose to quit.
      */
     public void run() {
-        boolean keepRunning = true;
+        boolean keepRunning = true; // Quit app boolean variable
         while (keepRunning) {
             displayMenu();
             String command = input.nextLine();
@@ -144,5 +144,7 @@ public class ManagementApp {
             System.out.println("The book was not found right now.");
         }
     }
+
+    private void 
 
 }
