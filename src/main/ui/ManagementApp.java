@@ -103,9 +103,46 @@ public class ManagementApp {
         System.out.println("Available books:");
         for (int i = 0; i < library.getAvailableBooks().size(); i++) {
             Book book = library.getAvailableBooks().get(i);
-            System.out.println(book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() );
+            System.out.println(book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre());
         }
     }
 
+    /**
+     * Prompts the user to borrow a book by title.
+     * 
+     * REQUIRES: the user inputs a non-empty string for the book title.
+     * MODIFIES: this
+     * EFFECTS: marks the specified book as borrowed if available, prints success or
+     * failure message.
+     */
+    private void borrowBook() {
+        System.out.println("Please enter the title of the book you want to borrow: ");
+        String title = input.next();
+
+        if (library.borrowBook(title)) {
+            System.out.println("You are successfully borrowed the " + title + "book.");
+        } else {
+            System.out.println("The book is not avaliable to borrow.");
+        }
+    }
+
+    /**
+     * Prompts the user to return a book by title.
+     * 
+     * REQUIRES: the user inputs a non-empty string for the book title.
+     * MODIFIES: this
+     * EFFECTS: marks the specified book as returned if it was borrowed, prints
+     * success or failure message.
+     */
+    private void returnBook() {
+        System.out.println("Enter the title of the book you want to return: ");
+        String title = input.nextLine();
+
+        if (library.returnBook(title)) {
+            System.out.println("You have successfully returned " + title);
+        } else {
+            System.out.println("The book was not found right now.");
+        }
+    }
 
 }
