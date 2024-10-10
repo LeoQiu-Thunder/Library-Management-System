@@ -30,7 +30,7 @@ public class ManagementApp {
         boolean keepRunning = true; // Quit app boolean variable
         while (keepRunning) {
             displayAppMenu();
-            String command = input.nextLine();
+            String command = input.next();
             System.out.println();
 
             switch (command.toLowerCase()) {
