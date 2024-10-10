@@ -119,11 +119,14 @@ public class ManagementApp {
     private void borrowBook() {
         System.out.println("Please enter the title of the book you want to borrow: ");
         String title = input.next();
+        Book book = library.searchBookByTitle(title);
 
         if (library.borrowBook(title)) {
             System.out.println("You are successfully borrowed the " + title + " book.");
+        } else if (book != null && !library.borrowBook(title)) {
+            System.out.println("We have that book but it's already been borrowed.");
         } else {
-            System.out.println("The book was not found right now.");
+            System.out.println("The book was not avaliable in the library right now.");
         }
     }
 
@@ -138,21 +141,24 @@ public class ManagementApp {
     private void returnBook() {
         System.out.println("Enter the title of the book you want to return: ");
         String title = input.next();
+        Book book = library.searchBookByTitle(title);
 
         if (library.returnBook(title)) {
-            System.out.println("You have successfully returned " + title);
+            System.out.println("You have successfully returned " + title + ".");
+        } else if (book != null && !library.returnBook(title)) {
+            System.out.println("We have that book at library and don't need to return.");
         } else {
-            System.out.println("The book was not found right now.");
+            System.out.println("The book was not avaliable in the library right now.");
         }
     }
 
-    private void searchBook(){
+    private void searchBook() {
 
         System.out.print("Enter the title of the book you are searching for: ");
         String title = input.next();
 
         Book book = library.searchBookByTitle(title);
-        if (book != null){
+        if (book != null) {
             System.out.println("Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
         } else {
             System.out.println("Book not found.");
