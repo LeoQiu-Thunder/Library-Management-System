@@ -31,6 +31,7 @@ public class ManagementApp {
         while (keepRunning) {
             displayAppMenu();
             String command = input.next();
+            input.nextLine();
             System.out.println();
 
             switch (command.toLowerCase()) {
@@ -83,11 +84,11 @@ public class ManagementApp {
      */
     private void addBook() {
         System.out.print("Enter book title: ");
-        String title = input.next();
+        String title = input.nextLine();
         System.out.print("Enter book author: ");
-        String author = input.next();
+        String author = input.nextLine();
         System.out.print("Enter book genre: ");
-        String genre = input.next();
+        String genre = input.nextLine();
 
         Book newBook = new Book(title, author, genre);
         library.addBook(newBook);
@@ -118,11 +119,11 @@ public class ManagementApp {
      */
     private void borrowBook() {
         System.out.println("Please enter the title of the book you want to borrow: ");
-        String title = input.next();
+        String title = input.nextLine();
         Book book = library.searchBookByTitle(title);
 
         if (library.borrowBook(title)) {
-            System.out.println("You are successfully borrowed the " + title + " book.");
+            System.out.println("You are successfully borrowed the \"" + title + "\" book.");
         } else if (book != null && !library.borrowBook(title)) {
             System.out.println("We have that book but it's already been borrowed.");
         } else {
@@ -140,11 +141,10 @@ public class ManagementApp {
      */
     private void returnBook() {
         System.out.println("Enter the title of the book you want to return: ");
-        String title = input.next();
+        String title = input.nextLine();
         Book book = library.searchBookByTitle(title);
-
         if (library.returnBook(title)) {
-            System.out.println("You have successfully returned " + title + ".");
+            System.out.println("You have successfully returned \"" + title + "\" book.");
         } else if (book != null && !library.returnBook(title)) {
             System.out.println("We have that book at library and don't need to return.");
         } else {
@@ -158,17 +158,19 @@ public class ManagementApp {
      * 
      * EFFECTS: displays a menu for the user to choose search criteria
      * (title, author, or genre), and then searches for matching books.
+     * If the user borrowed the book, that book will not in the finding list.
      */
     private void searchBook() {
         String searchType = searchMenu();
 
         if (searchType == null) {
+            System.out.println();
             System.out.println("Invalid selection. Please choose a valid option.");
-            return;
+            searchBook();
         }
 
-        System.out.print("Enter your search query: ");
-        String query = input.next();
+        System.out.print("Enter your search query (Please noticed the Upper and lower case for books): ");
+        String query = input.nextLine();
 
         boolean found = false;
 
@@ -176,23 +178,26 @@ public class ManagementApp {
             Book book = library.getAvailableBooks().get(i);
             switch (searchType) {
                 case "title":
-                    if (book.getTitle().contains(query)) {
+                    if (book.getTitle().equals(query)) {
                         System.out.println(
-                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " type:" + " ("
+                                        + book.getGenre() + ")");
                         found = true;
                     }
                     break;
                 case "author":
-                    if (book.getAuthor().contains(query)) {
+                    if (book.getAuthor().equals(query)) {
                         System.out.println(
-                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " type:" + " ("
+                                        + book.getGenre() + ")");
                         found = true;
                     }
                     break;
                 case "genre":
-                    if (book.getGenre().contains(query)) {
+                    if (book.getGenre().equals(query)) {
                         System.out.println(
-                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " type:" + " ("
+                                        + book.getGenre() + ")");
                         found = true;
                     }
                     break;
@@ -219,7 +224,7 @@ public class ManagementApp {
         System.out.println("3 - Genre");
         System.out.print("Enter your choice (1/2/3): ");
 
-        String choice = input.next();
+        String choice = input.nextLine();
 
         switch (choice) {
             case "1":
