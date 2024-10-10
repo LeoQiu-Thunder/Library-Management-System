@@ -31,6 +31,7 @@ public class ManagementApp {
         while (keepRunning) {
             displayAppMenu();
             String command = input.nextLine();
+            System.out.println();
 
             switch (command.toLowerCase()) {
                 case "a":
