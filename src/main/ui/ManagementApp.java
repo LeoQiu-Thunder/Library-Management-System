@@ -120,7 +120,7 @@ public class ManagementApp {
         String title = input.next();
 
         if (library.borrowBook(title)) {
-            System.out.println("You are successfully borrowed the " + title + "book.");
+            System.out.println("You are successfully borrowed the " + title + " book.");
         } else {
             System.out.println("The book is not avaliable to borrow.");
         }
