@@ -103,7 +103,7 @@ public class ManagementApp {
         System.out.println("Available books:");
         for (int i = 0; i < library.getAvailableBooks().size(); i++) {
             Book book = library.getAvailableBooks().get(i);
-            System.out.println(book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + " )");
+            System.out.println(book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
         }
     }
 
