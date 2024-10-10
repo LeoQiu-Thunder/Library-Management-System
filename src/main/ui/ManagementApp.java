@@ -152,16 +152,84 @@ public class ManagementApp {
         }
     }
 
+    /**
+     * Prompts the user to choose to search by title, author, or genre.
+     * Then directs them to enter their search query accordingly.
+     * 
+     * EFFECTS: displays a menu for the user to choose search criteria
+     * (title, author, or genre), and then searches for matching books.
+     */
     private void searchBook() {
+        String searchType = searchMenu();
 
-        System.out.print("Enter the title of the book you are searching for: ");
-        String title = input.next();
+        if (searchType == null) {
+            System.out.println("Invalid selection. Please choose a valid option.");
+            return;
+        }
 
-        Book book = library.searchBookByTitle(title);
-        if (book != null) {
-            System.out.println("Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
-        } else {
-            System.out.println("Book not found.");
+        System.out.print("Enter your search query: ");
+        String query = input.next();
+
+        boolean found = false;
+
+        for (int i = 0; i < library.getAvailableBooks().size(); i++) {
+            Book book = library.getAvailableBooks().get(i);
+            switch (searchType) {
+                case "title":
+                    if (book.getTitle().contains(query)) {
+                        System.out.println(
+                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+                        found = true;
+                    }
+                    break;
+                case "author":
+                    if (book.getAuthor().contains(query)) {
+                        System.out.println(
+                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+                        found = true;
+                    }
+                    break;
+                case "genre":
+                    if (book.getGenre().contains(query)) {
+                        System.out.println(
+                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+                        found = true;
+                    }
+                    break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No matching books found.");
+        }
+    }
+
+    /**
+     * Displays a menu for the user to select search criteria (title, author,
+     * genre).
+     * 
+     * EFFECTS: displays the search menu and returns the user's choice ("title",
+     * "author", or "genre").
+     * If the user makes an invalid choice, returns null.
+     */
+    private String searchMenu() {
+        System.out.println("Search by:");
+        System.out.println("1 - Title");
+        System.out.println("2 - Author");
+        System.out.println("3 - Genre");
+        System.out.print("Enter your choice (1/2/3): ");
+
+        String choice = input.next();
+
+        switch (choice) {
+            case "1":
+                return "title";
+            case "2":
+                return "author";
+            case "3":
+                return "genre";
+            default:
+                return null;
         }
     }
 }
