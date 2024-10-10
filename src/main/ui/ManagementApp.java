@@ -123,7 +123,7 @@ public class ManagementApp {
         if (library.borrowBook(title)) {
             System.out.println("You are successfully borrowed the " + title + " book.");
         } else {
-            System.out.println("The book is not avaliable to borrow.");
+            System.out.println("The book was not found right now.");
         }
     }
 
@@ -137,7 +137,7 @@ public class ManagementApp {
      */
     private void returnBook() {
         System.out.println("Enter the title of the book you want to return: ");
-        String title = input.nextLine();
+        String title = input.next();
 
         if (library.returnBook(title)) {
             System.out.println("You have successfully returned " + title);
@@ -149,7 +149,7 @@ public class ManagementApp {
     private void searchBook(){
 
         System.out.print("Enter the title of the book you are searching for: ");
-        String title = input.nextLine();
+        String title = input.next();
 
         Book book = library.searchBookByTitle(title);
         if (book != null){
