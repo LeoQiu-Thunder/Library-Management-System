@@ -29,7 +29,7 @@ public class ManagementApp {
     public void run() {
         boolean keepRunning = true; // Quit app boolean variable
         while (keepRunning) {
-            displayMenu();
+            displayAppMenu();
             String command = input.nextLine();
 
             switch (command.toLowerCase()) {
@@ -62,7 +62,7 @@ public class ManagementApp {
      * 
      * EFFECTS: prints a menu of actions that the user can select.
      */
-    private void displayMenu() {
+    private void displayAppMenu() {
         System.out.println("\nLibrary Management System Control Keywords:");
         System.out.println("a - Add a new book");
         System.out.println("v - View available books");
@@ -145,6 +145,12 @@ public class ManagementApp {
         }
     }
 
-    private void 
+    private void searchBook(){
+
+        System.out.print("Enter the title of the book you are searching for: ");
+        String title = input.nextLine();
+    }
+
+
 
 }
