@@ -196,8 +196,8 @@ public class ManagementApp {
 
         for (Book book : library.getAvailableBooks()) {
             if (searchCriteriamatch(book, searchType, query)) {
-                System.out.println("Found: " + book.getTitle() + " by " +
-                        book.getAuthor() + " (Genre: " + book.getGenre() + ")");
+                System.out.println(
+                        "Found: " + book.getTitle() + " by " + book.getAuthor() + " (Genre: " + book.getGenre() + ")");
                 found = true;
             }
         }
