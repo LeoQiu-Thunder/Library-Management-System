@@ -154,60 +154,43 @@ public class ManagementApp {
     }
 
     /**
-     * Prompts the user to choose to search by title, author, or genre.
-     * Then directs them to enter their search query accordingly.
+     * Prompts the user to search for a book by title, author, or genre.
      * 
-     * EFFECTS: displays a menu for the user to choose search criteria
-     * (title, author, or genre), and then searches for matching books.
-     * If the user borrowed the book, that book will not in the finding list.
+     * REQUIRES: the user inputs a non-empty string for the search query.
+     * MODIFIES: this
+     * EFFECTS: searches for the book by title, author, or genre based on user's
+     * choice
+     * and prints the details of the matching books if found, otherwise prints a
+     * "not found" message.
      */
     private void searchBook() {
         String searchType = searchMenu();
 
-        if (searchType == null) {
-            System.out.println();
-            System.out.println("Invalid selection. Please choose a valid option.");
-            searchBook();
-        }
+    }
 
-        System.out.print("Enter your search query (Please noticed the Upper and lower case for books): ");
-        String query = input.nextLine();
+    /**
+     * Performs the actual search based on the search type.
+     * 
+     * REQUIRES: searchType is either "title", "author", or "genre"; query is
+     * non-empty.
+     * EFFECTS: returns true if matching books are found based on the search type
+     * and query.
+     * Prints the details of matching books.
+     */
+    private boolean performSearch(String searchType, String query) {
 
-        boolean found = false;
+    }
 
-        for (int i = 0; i < library.getAvailableBooks().size(); i++) {
-            Book book = library.getAvailableBooks().get(i);
-            switch (searchType) {
-                case "title":
-                    if (book.getTitle().equals(query)) {
-                        System.out.println(
-                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " type:" + " ("
-                                        + book.getGenre() + ")");
-                        found = true;
-                    }
-                    break;
-                case "author":
-                    if (book.getAuthor().equals(query)) {
-                        System.out.println(
-                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " type:" + " ("
-                                        + book.getGenre() + ")");
-                        found = true;
-                    }
-                    break;
-                case "genre":
-                    if (book.getGenre().equals(query)) {
-                        System.out.println(
-                                "Found: " + book.getTitle() + " by " + book.getAuthor() + " type:" + " ("
-                                        + book.getGenre() + ")");
-                        found = true;
-                    }
-                    break;
-            }
-        }
-
-        if (!found) {
-            System.out.println("No matching books found.");
-        }
+    /**
+     * Checks if a book matches the search criteria.
+     * 
+     * REQUIRES: searchType is either "title", "author", or "genre"; query is
+     * non-empty.
+     * EFFECTS: returns true if the book matches the search criteria based on the
+     * search type.
+     */
+    private boolean searchCriteriamatch(Book book, String searchType, String query) {
+        
     }
 
     /**
