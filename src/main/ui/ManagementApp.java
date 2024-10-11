@@ -13,7 +13,6 @@ public class ManagementApp {
 
     // EFFECTS: initializes the library and scanner, and runs the application.
     public ManagementApp() {
-
         library = new Library();
         input = new Scanner(System.in);
         run();
@@ -39,6 +38,7 @@ public class ManagementApp {
             if (key.equals("q")) {
                 keepRunning = false;
             } else {
+                System.out.println();
                 processCommand(key);
             }
         }
@@ -166,6 +166,20 @@ public class ManagementApp {
     private void searchBook() {
         String searchType = searchMenu();
 
+        if (searchType == null) {
+            System.out.println();
+            System.out.println("Invalid selection. Please choose a valid option.");
+            return;
+        }
+
+        System.out.print("Enter your search query (Case-sensitive): ");
+        String query = input.nextLine();
+
+        boolean found = performSearch(searchType, query);
+
+        if (!found) {
+            System.out.println("No matching books found.");
+        }
     }
 
     /**
@@ -178,7 +192,17 @@ public class ManagementApp {
      * Prints the details of matching books.
      */
     private boolean performSearch(String searchType, String query) {
+        boolean found = false;
 
+        for (Book book : library.getAvailableBooks()) {
+            if (searchCriteriamatch(book, searchType, query)) {
+                System.out.println("Found: " + book.getTitle() + " by " +
+                        book.getAuthor() + " (Genre: " + book.getGenre() + ")");
+                found = true;
+            }
+        }
+
+        return found;
     }
 
     /**
@@ -190,7 +214,16 @@ public class ManagementApp {
      * search type.
      */
     private boolean searchCriteriamatch(Book book, String searchType, String query) {
-        
+        switch (searchType) {
+            case "title":
+                return book.getTitle().equals(query);
+            case "author":
+                return book.getAuthor().equals(query);
+            case "genre":
+                return book.getGenre().equals(query);
+            default:
+                return false;
+        }
     }
 
     /**
