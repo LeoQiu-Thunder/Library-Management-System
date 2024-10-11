@@ -28,34 +28,35 @@ public class ManagementApp {
      */
     public void run() {
         boolean keepRunning = true; // Quit app boolean variable
+        String key = null;
+
         while (keepRunning) {
             displayAppMenu();
-            String command = input.next();
+            key = input.next();
             input.nextLine();
-            System.out.println();
+            key = key.toLowerCase();
 
-            switch (command.toLowerCase()) {
-                case "a":
-                    addBook();
-                    break;
-                case "v":
-                    viewAvailableBooks();
-                    break;
-                case "b":
-                    borrowBook();
-                    break;
-                case "r":
-                    returnBook();
-                    break;
-                case "s":
-                    searchBook();
-                    break;
-                case "q":
-                    keepRunning = false;
-                    break;
-                default:
-                    System.out.println("Sorry that's an invalid command, please try again.");
+            if (key.equals("q")) {
+                keepRunning = false;
+            } else {
+                processCommand(key);
             }
+        }
+    }
+
+    private void processCommand(String key) {
+        if (key.equals("a")) {
+            addBook();
+        } else if (key.equals("v")) {
+            viewAvailableBooks();
+        } else if (key.equals("b")) {
+            borrowBook();
+        } else if (key.equals("r")) {
+            returnBook();
+        } else if (key.equals("s")) {
+            searchBook();
+        } else {
+            System.out.println("Selection not valid...");
         }
     }
 
