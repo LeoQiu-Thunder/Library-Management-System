@@ -1,11 +1,15 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  * The Book class represents a book in the library.
  * It contains details about the book such as the title, author, genre,
  * and whether the book is currently borrowed.
  */
-public class Book {
+public class Book implements Writable{
     private String title;       // title of the book
     private String author;      // author of the book
     private String genre;       // genre of the book
@@ -69,5 +73,14 @@ public class Book {
      */
     public void returnBook() {
         this.isBorrowed = false;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("title", title);
+        json.put("author", author);
+        json.put("genre", genre);
+        return json;
     }
 }
