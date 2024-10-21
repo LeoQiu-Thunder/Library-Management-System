@@ -16,3 +16,5 @@
 - As a user, I want to view a list of available books.*(User viewing a list of items)*
 - As a user, I want to check out or return a book, marking its availability status.
 - As a user, I want to search for books by title, author, or genre so that I can quickly find the book I am looking for.
+- As a user, I want to be able to save my to-do list to file (if I so choose)
+- As a user, I want to be able to choose to load my to-do list from the file so that I can continue from where I left last time.
