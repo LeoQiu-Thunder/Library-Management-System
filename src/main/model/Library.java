@@ -1,6 +1,8 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.List;
+
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -13,7 +15,7 @@ import persistence.Writable;
  * and manage book borrowing and returning.
  */
 public class Library implements Writable{
-    private ArrayList<Book> books; // collection of books in the library
+    private List<Book> books; // collection of books in the library
 
     /**
      * Constructs a new library with an empty collection of books.
@@ -35,6 +37,8 @@ public class Library implements Writable{
         this.books.add(book);
     }
 
+    
+
     /**
      * Returns a list of books that are currently available (not borrowed).
      * 
@@ -42,8 +46,8 @@ public class Library implements Writable{
      * 
      * return a list of available books
      */
-    public ArrayList<Book> getAvailableBooks() {
-        ArrayList<Book> avaliableBooks = new ArrayList<>();
+    public List<Book> getAvailableBooks() {
+        List<Book> avaliableBooks = new ArrayList<>();
         for (Book book : books) {
             if (!book.isBorrowed()) {
                 avaliableBooks.add(book);

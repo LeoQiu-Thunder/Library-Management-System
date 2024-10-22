@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -43,7 +44,7 @@ public class TestLibrary {
 
     @Test
     void testGetAvailableBooks() {
-        ArrayList<Book> avaliableBooks = library.getAvailableBooks();
+        List<Book> avaliableBooks = library.getAvailableBooks();
         assertEquals(3, avaliableBooks.size());
         assertTrue(avaliableBooks.contains(book1));
         assertTrue(avaliableBooks.contains(book2));
