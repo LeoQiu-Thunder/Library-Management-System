@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -37,7 +38,10 @@ public class Library implements Writable{
         this.books.add(book);
     }
 
-    
+    // EFFECTS: returns an unmodifiable list of books in this library
+    public List<Book> getBooks() {
+        return Collections.unmodifiableList(books);
+    }
 
     /**
      * Returns a list of books that are currently available (not borrowed).
