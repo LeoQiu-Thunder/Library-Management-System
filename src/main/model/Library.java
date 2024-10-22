@@ -2,12 +2,17 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  * Represents a collection of books in the library.
  * The library allows users to add books, view available books, search for books,
  * and manage book borrowing and returning.
  */
-public class Library {
+public class Library implements Writable{
     private ArrayList<Book> books; // collection of books in the library
 
     /**
@@ -100,5 +105,23 @@ public class Library {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("books", booksToJson());
+        return json;
+    }
+
+    // EFFECTS: returns books in this Library as a JSON array
+    private JSONArray booksToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Book book : books) {
+            jsonArray.put(book.toJson());
+        }
+
+        return jsonArray;
     }
 }
