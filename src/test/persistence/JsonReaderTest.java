@@ -9,7 +9,7 @@ import model.Library;
 import java.io.IOException;
 import java.util.List;
 
-public class JsonReaderTest extends JsonTest {
+class JsonReaderTest extends JsonTest {
     
     @Test
     void testReaderNonExistentFile() {
