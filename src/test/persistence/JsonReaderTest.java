@@ -40,8 +40,8 @@ class JsonReaderTest extends JsonTest {
             Library library = reader.read();
             List<Book> books = library.getBooks();
             assertEquals(2, books.size());
-            checkBook("1984", "George Orwell", "Dystopian", books.get(0));
-            checkBook("To Kill a Mockingbird", "Harper Lee", "Fiction", books.get(1));
+            checkBook("1984", "George Orwell", "Dystopian",false, books.get(0));
+            checkBook("To Kill a Mockingbird", "Harper Lee", "Fiction",false, books.get(1));
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
