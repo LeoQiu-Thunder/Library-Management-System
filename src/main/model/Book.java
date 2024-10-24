@@ -26,11 +26,11 @@ public class Book implements Writable{
      * @param author the author of the book
      * @param genre the genre of the book
      */
-    public Book(String title, String author, String genre) {
+    public Book(String title, String author, String genre, boolean isBorrowed) {
         this.title = title;
         this.author = author;
         this.genre = genre;
-        this.isBorrowed = false; // default: book is not borrowed
+        this.isBorrowed = isBorrowed; // default: book is not borrowed
     }
 
     // getter

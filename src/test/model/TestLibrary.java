@@ -21,9 +21,9 @@ public class TestLibrary {
     @BeforeEach
     void runBefore() {
         library = new Library();
-        book1 = new Book("1984", "George Orwell", "Dystopian");
-        book2 = new Book("To Kill a Mockingbird", "Harper Lee", "Fiction");
-        book3 = new Book("Moby-Dick", "Herman Melville", "Adventure");
+        book1 = new Book("1984", "George Orwell", "Dystopian", false);
+        book2 = new Book("To Kill a Mockingbird", "Harper Lee", "Fiction", false);
+        book3 = new Book("Moby-Dick", "Herman Melville", "Adventure", false);
 
         library.addBook(book1);
         library.addBook(book2);

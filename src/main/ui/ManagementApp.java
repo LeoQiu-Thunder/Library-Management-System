@@ -91,7 +91,7 @@ public class ManagementApp {
         System.out.print("Enter book genre: ");
         String genre = input.nextLine();
 
-        Book newBook = new Book(title, author, genre);
+        Book newBook = new Book(title, author, genre, false);
         library.addBook(newBook);
         System.out.println("Book added successfully.");
     }

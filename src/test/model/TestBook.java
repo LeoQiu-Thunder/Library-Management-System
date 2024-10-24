@@ -13,7 +13,7 @@ public class TestBook {
 
     @BeforeEach
     public void runBefore() {
-        book = new Book("The Great Gatsby", "F. Scott Fitzgerald", "Fiction");
+        book = new Book("The Great Gatsby", "F. Scott Fitzgerald", "Fiction", false);
     }
 
     @Test
