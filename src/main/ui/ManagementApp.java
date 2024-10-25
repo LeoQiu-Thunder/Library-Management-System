@@ -19,7 +19,7 @@ public class ManagementApp {
     private JsonReader jsonReader;
 
     // EFFECTS: initializes the library and scanner, and runs the application.
-    public ManagementApp() {
+    public ManagementApp() throws FileNotFoundException{
         library = new Library();
         input = new Scanner(System.in);
         jsonWriter = new JsonWriter(JSON_STORE);
