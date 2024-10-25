@@ -9,10 +9,10 @@ import persistence.Writable;
  * It contains details about the book such as the title, author, genre,
  * and whether the book is currently borrowed.
  */
-public class Book implements Writable{
-    private String title;       // title of the book
-    private String author;      // author of the book
-    private String genre;       // genre of the book
+public class Book implements Writable {
+    private String title; // title of the book
+    private String author; // author of the book
+    private String genre; // genre of the book
     private boolean isBorrowed; // availability status of the book
 
     /**
@@ -22,9 +22,9 @@ public class Book implements Writable{
      * EFFECTS: the book's title, author, and genre are set to the given values;
      * the book's initial availability status is set to not borrowed.
      * 
-     * @param title the title of the book
+     * @param title  the title of the book
      * @param author the author of the book
-     * @param genre the genre of the book
+     * @param genre  the genre of the book
      */
     public Book(String title, String author, String genre, boolean isBorrowed) {
         this.title = title;

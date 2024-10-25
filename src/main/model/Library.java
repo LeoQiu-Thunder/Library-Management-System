@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -15,7 +14,7 @@ import persistence.Writable;
  * The library allows users to add books, view available books, search for books,
  * and manage book borrowing and returning.
  */
-public class Library implements Writable{
+public class Library implements Writable {
     private List<Book> books; // collection of books in the library
 
     /**

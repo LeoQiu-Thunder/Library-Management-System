@@ -45,7 +45,7 @@ class JsonWriterTest extends JsonTest {
     void testWriterGeneralWorkroom() {
         try {
             Library library = new Library();
-            library.addBook(new Book("To Kill a Mockingbird", "Harper Lee", "Fiction",false));
+            library.addBook(new Book("To Kill a Mockingbird", "Harper Lee", "Fiction", false));
             library.addBook(new Book("1984", "George Orwell", "Dystopian", false));
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralLibrary.json");
             writer.open();
@@ -56,8 +56,8 @@ class JsonWriterTest extends JsonTest {
             library = reader.read();
             List<Book> books = library.getBooks();
             assertEquals(2, books.size());
-            checkBook("To Kill a Mockingbird", "Harper Lee", "Fiction",false, books.get(0));
-            checkBook("1984", "George Orwell", "Dystopian",false, books.get(1));
+            checkBook("To Kill a Mockingbird", "Harper Lee", "Fiction", false, books.get(0));
+            checkBook("1984", "George Orwell", "Dystopian", false, books.get(1));
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");

@@ -14,7 +14,6 @@ public class JsonWriter {
     private PrintWriter writer;
     private String destination;
 
-
     // EFFECTS: constructs writer to write to destination file
     public JsonWriter(String destination) {
         this.destination = destination;
@@ -31,7 +30,7 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: writes JSON representation of library to file
     public void write(Library library) {
-         JSONObject json = library.toJson();
+        JSONObject json = library.toJson();
         saveToFile(json.toString(TAB));
     }
 
@@ -44,6 +43,6 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: writes string to file
     private void saveToFile(String json) {
-        writer.print(json); 
+        writer.print(json);
     }
 }
