@@ -81,6 +81,7 @@ public class Book implements Writable{
         json.put("title", title);
         json.put("author", author);
         json.put("genre", genre);
+        json.put("isBorrowed", isBorrowed);
         return json;
     }
 }
