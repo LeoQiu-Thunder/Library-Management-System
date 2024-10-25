@@ -53,6 +53,8 @@ public class ManagementApp {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: processes user command
     private void processCommand(String key) {
         if (key.equals("a")) {
             addBook();
