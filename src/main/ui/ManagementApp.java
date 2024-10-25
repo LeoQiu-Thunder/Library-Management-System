@@ -2,19 +2,28 @@ package ui;
 
 import model.Book;
 import model.Library;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 // Library management Application
 public class ManagementApp {
 
+    private static final String JSON_STORE = "./data/libraryManagement.json";
     private Library library;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: initializes the library and scanner, and runs the application.
     public ManagementApp() {
         library = new Library();
         input = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         run();
     }
 
@@ -55,6 +64,10 @@ public class ManagementApp {
             returnBook();
         } else if (key.equals("s")) {
             searchBook();
+        } else if (key.equals("save")) {
+            saveLibrary();
+        } else if (key.equals("load")) {
+            loadLibrary();
         } else {
             System.out.println("Selection not valid...");
         }
@@ -72,6 +85,8 @@ public class ManagementApp {
         System.out.println("b - Borrow a book");
         System.out.println("r - Return a book");
         System.out.println("s - Search for a book");
+        System.out.println("save - save your books in library to file");
+        System.out.println("load - load your books in library to file");
         System.out.println("q - Quit");
     }
 
@@ -252,6 +267,29 @@ public class ManagementApp {
                 return "genre";
             default:
                 return null;
+        }
+    }
+
+    // EFFECTS: saves the library to file
+    private void saveLibrary() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(library);
+            jsonWriter.close();
+            System.out.println("Saved Books in Library from" + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file:" + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads library from file
+    private void loadLibrary() {
+        try {
+            library = jsonReader.read();
+            System.out.println("Loaded Books in Library from from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 }
