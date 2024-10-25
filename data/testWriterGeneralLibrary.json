@@ -1,17 +1,14 @@
-{
-    "books": [
-        {
-            "title": "To Kill a Mockingbird",
-            "author": "Harper Lee",
-            "genre": "Fiction",
-            "isBorrowed": false
-        },
-        {
-            "title": "1984",
-            "author": "George Orwell",
-            "genre": "Dystopian",
-            "isBorrowed": false
-        }
-        
-    ]
-}
+{"books": [
+    {
+        "author": "Harper Lee",
+        "genre": "Fiction",
+        "title": "To Kill a Mockingbird",
+        "isBorrowed": false
+    },
+    {
+        "author": "George Orwell",
+        "genre": "Dystopian",
+        "title": "1984",
+        "isBorrowed": false
+    }
+]}
