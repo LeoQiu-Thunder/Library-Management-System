@@ -34,7 +34,7 @@ public class ManagementAppGUI {
         this.frame = new JFrame();
         this.frame.setTitle("Library Management System");
         this.frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        this.frame.setSize(800, 600);
+        this.frame.setSize(1000, 400);
         this.frame.setResizable(true);
         this.frame.setLayout(new BorderLayout());
 
@@ -45,16 +45,18 @@ public class ManagementAppGUI {
     // EFFECTS: Initialize Menu Panel for buttons
     private void MenuPanel() {
         JPanel menuPanelA = new JPanel();
-        menuPanelA.setLayout(new GridLayout(1, 5));
+        menuPanelA.setLayout(new GridLayout(1, 6));
 
         // Adding buttons to the menuPanel as an example
         JButton addBookButton = new JButton("Add Book");
+        JButton removeBookButton = new JButton("Remove Book");
         JButton viewBooksButton = new JButton("View Avaliable Books");
         JButton filterBooksButton = new JButton("Filter Books");
         JButton saveLibraryButton = new JButton("Save Library");
         JButton loadLibraryButton = new JButton("Load Library");
 
         menuPanelA.add(addBookButton);
+        menuPanelA.add(removeBookButton);
         menuPanelA.add(viewBooksButton);
         menuPanelA.add(filterBooksButton);
         menuPanelA.add(saveLibraryButton);
@@ -63,6 +65,7 @@ public class ManagementAppGUI {
         this.frame.add(menuPanelA, BorderLayout.NORTH);
         BookListPanel();
         addBookButton.addActionListener(e -> addBookAction());
+        removeBookButton.addActionListener(e -> removeBookAction());
         viewBooksButton.addActionListener(e -> viewBooksAction());
         filterBooksButton.addActionListener(e -> filterBooksAction());
         saveLibraryButton.addActionListener(e -> saveLibraryAction());
@@ -93,6 +96,15 @@ public class ManagementAppGUI {
                     .addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
         } else {
             JOptionPane.showMessageDialog(this.frame, "Invalid! Please enter valid book details.");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: remove a book from library existing
+    private void removeBookAction() {
+        String title = JOptionPane.showInputDialog(this.frame, "Enter book title you want to remove:");
+        if (title != null && !title.isEmpty()) {
+            library.removeBook(title);
         }
     }
 
