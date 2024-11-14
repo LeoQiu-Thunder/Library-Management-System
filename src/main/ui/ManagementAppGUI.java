@@ -2,7 +2,10 @@ package ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
+import model.Book;
 import model.Library;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -36,12 +39,6 @@ public class ManagementAppGUI {
         this.frame.setLayout(new BorderLayout());
 
         MenuPanel();
-        // Prompt to load data startup
-        promptLoadOnStart();
-
-        // Prompt to save date before exit
-        promptSaveWhenExit();
-
         this.frame.setVisible(true);
     }
 
@@ -81,43 +78,71 @@ public class ManagementAppGUI {
     }
 
     // MODIFIES: this
-    // EFFECTS: prompts the useer to load library data at the start of the application
-    private void promptLoadOnStart() {
-        // Todo
-    }
-
-    // MODIFIES: this
-    // EFFECTS: prompts the user to save library data before the application exits()
-    private void promptSaveWhenExit() {
-        // Todo
-    }
-
-    // MODIFIES: this
     // EFFECTS: adds a new book to the library based on user input and
     // updates the display
     private void addBookAction() {
-        // Todo
+        String title = JOptionPane.showInputDialog(this.frame, "Enter book title:");
+        String author = JOptionPane.showInputDialog(this.frame, "Enter book author");
+        String genre = JOptionPane.showInputDialog(this.frame, "Enter book genre");
+
+        if (title != null && author != null && genre != null && !title.isEmpty() && !author.isEmpty()
+                && !genre.isEmpty()) {
+            Book book = new Book(title, author, genre, false);
+            library.addBook(book);
+            bookListModel
+                    .addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
+        } else {
+            JOptionPane.showMessageDialog(this.frame, "Invalid! Please enter valid book details.");
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: displays all the available books in the library
     private void viewBooksAction() {
-        // TD
+        bookListModel.clear();
+        for (Book book : library.getAvailableBooks()) {
+            bookListModel.addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: filters books based on genre and displays matching books
     private void filterBooksAction() {
-
+        String genre = JOptionPane.showInputDialog(this.frame, "Enter genre to filter books:");
+        if (genre != null && !genre.isEmpty()){
+            bookListModel.clear();
+            for (Book book : library.getAvailableBooks()) {
+                if (book.getGenre().equalsIgnoreCase(genre)) {
+                    bookListModel.addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
+                }
+            }
+        }
     }
 
     // EFFECTS: saves the current state of the library to a JSON file
     private void saveLibraryAction() {
-
+        try{
+            jsonWriter.open();
+            jsonWriter.write(library);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this.frame, "Library saved successfully!");
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this.frame, "Unable to write into file: " + JSON_STORE);
+        }
     }
 
-    // EFFECTS: Loads the library state from a Json file and updates that library to current library
+    // EFFECTS: Loads the library state from a Json file and updates that library to
+    // current library
     private void loadLibraryAction() {
-
+        try{
+            library = jsonReader.read();
+            bookListModel.clear();
+            for (Book book : library.getAvailableBooks()) {
+                bookListModel.addElement(book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
+            }
+            JOptionPane.showMessageDialog(this.frame, "Library loaded successfully.");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this.frame, "Unable to read from file: " + JSON_STORE);
+        }
     }
 }
