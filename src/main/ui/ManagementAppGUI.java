@@ -39,11 +39,13 @@ public class ManagementAppGUI {
         this.frame.setVisible(true);
     }
 
-
     // EFFECTS: Initialize Menu Panel for buttons
     public void MenuPanel() {
-        JPanel menuPanel = new JPanel();
-        menuPanel.setLayout(new GridLayout(1, 5));
+        JPanel menuPanelA = new JPanel();
+        JPanel menuPanelB = new JPanel();
+
+        menuPanelA.setLayout(new GridLayout(1, 3));
+        menuPanelB.setLayout(new GridLayout(1, 2));
 
         // Adding buttons to the menuPanel as an example
         JButton addBookButton = new JButton("Add Book");
@@ -52,12 +54,13 @@ public class ManagementAppGUI {
         JButton saveLibraryButton = new JButton("Save Library");
         JButton loadLibraryButton = new JButton("Load Library");
 
-        menuPanel.add(addBookButton);
-        menuPanel.add(viewBooksButton);
-        menuPanel.add(filterBooksButton);
-        menuPanel.add(saveLibraryButton);
-        menuPanel.add(loadLibraryButton);
+        menuPanelA.add(addBookButton);
+        menuPanelA.add(viewBooksButton);
+        menuPanelA.add(filterBooksButton);
+        menuPanelB.add(saveLibraryButton);
+        menuPanelB.add(loadLibraryButton);
 
-        this.frame.add(menuPanel, BorderLayout.NORTH);
+        this.frame.add(menuPanelA, BorderLayout.NORTH);
+        this.frame.add(menuPanelB, BorderLayout.SOUTH);
     }
 }
