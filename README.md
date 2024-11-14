@@ -18,3 +18,15 @@
 - As a user, I want to search for books by title, author, or genre so that I can quickly find the book I am looking for.
 - As a user, I want to be able to save my to-do list to file (if I so choose)
 - As a user, I want to be able to choose to load my to-do list from the file so that I can continue from where I left last time.
+
+
+# Running the Application
+There are two versions of the Library Management System available for testing:
+
+## Console-Based Version:
+To run the console-based version of the Library Management System, use the following:
+src/main/ui/Main.java
+
+## Graphical User Interface (GUI) Version:
+To run the GUI-based version of the Library Management System, use the following:
+src/main/ui/MainGUI.java
