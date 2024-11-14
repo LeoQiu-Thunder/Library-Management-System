@@ -1,20 +1,3 @@
 {"books": [
-    {
-        "author": "a",
-        "genre": "a",
-        "title": "a",
-        "isBorrowed": false
-    },
-    {
-        "author": "b",
-        "genre": "b",
-        "title": "b",
-        "isBorrowed": false
-    },
-    {
-        "author": "a",
-        "genre": "a",
-        "title": "a",
-        "isBorrowed": false
-    }
+    
 ]}

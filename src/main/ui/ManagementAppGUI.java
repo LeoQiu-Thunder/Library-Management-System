@@ -25,12 +25,12 @@ public class ManagementAppGUI {
         library = new Library();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-        Initialize();
+        initialize();
     }
 
     // MODIFIES: this
     // EFFECTS: Initialize the GUI as normally shown, user interface components
-    public void Initialize() {
+    public void initialize() {
         this.frame = new JFrame();
         this.frame.setTitle("Library Management System");
         this.frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -38,12 +38,12 @@ public class ManagementAppGUI {
         this.frame.setResizable(true);
         this.frame.setLayout(new BorderLayout());
 
-        MenuPanel();
+        menuPanel();
         this.frame.setVisible(true);
     }
 
     // EFFECTS: Initialize Menu Panel for buttons
-    private void MenuPanel() {
+    private void menuPanel() {
         JPanel menuPanelA = new JPanel();
         menuPanelA.setLayout(new GridLayout(1, 6));
 
@@ -63,7 +63,7 @@ public class ManagementAppGUI {
         menuPanelA.add(loadLibraryButton);
 
         this.frame.add(menuPanelA, BorderLayout.NORTH);
-        BookListPanel();
+        bookListPanel();
         addBookButton.addActionListener(e -> addBookAction());
         removeBookButton.addActionListener(e -> removeBookAction());
         viewBooksButton.addActionListener(e -> viewBooksAction());
@@ -73,7 +73,7 @@ public class ManagementAppGUI {
     }
 
     // EFFECTS: Display the Booklist Panel with Scroll bar
-    private void BookListPanel() {
+    private void bookListPanel() {
         bookListModel = new DefaultListModel<>();
         bookList = new JList<>(bookListModel);
         JScrollPane scrollPane = new JScrollPane(bookList);
@@ -105,6 +105,8 @@ public class ManagementAppGUI {
         String title = JOptionPane.showInputDialog(this.frame, "Enter book title you want to remove:");
         if (title != null && !title.isEmpty()) {
             library.removeBook(title);
+        } else {
+            JOptionPane.showMessageDialog(this.frame, "Invalid! Please enter valid book title already in the library.");
         }
     }
 
@@ -113,7 +115,8 @@ public class ManagementAppGUI {
     private void viewBooksAction() {
         bookListModel.clear();
         for (Book book : library.getAvailableBooks()) {
-            bookListModel.addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
+            bookListModel
+                    .addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
         }
     }
 
@@ -121,11 +124,12 @@ public class ManagementAppGUI {
     // EFFECTS: filters books based on genre and displays matching books
     private void filterBooksAction() {
         String genre = JOptionPane.showInputDialog(this.frame, "Enter genre to filter books:");
-        if (genre != null && !genre.isEmpty()){
+        if (genre != null && !genre.isEmpty()) {
             bookListModel.clear();
             for (Book book : library.getAvailableBooks()) {
                 if (book.getGenre().equalsIgnoreCase(genre)) {
-                    bookListModel.addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
+                    bookListModel.addElement(
+                            book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
                 }
             }
         }
@@ -133,7 +137,7 @@ public class ManagementAppGUI {
 
     // EFFECTS: saves the current state of the library to a JSON file
     private void saveLibraryAction() {
-        try{
+        try {
             jsonWriter.open();
             jsonWriter.write(library);
             jsonWriter.close();
@@ -146,7 +150,7 @@ public class ManagementAppGUI {
     // EFFECTS: Loads the library state from a Json file and updates that library to
     // current library
     private void loadLibraryAction() {
-        try{
+        try {
             library = jsonReader.read();
             bookListModel.clear();
             for (Book book : library.getAvailableBooks()) {
