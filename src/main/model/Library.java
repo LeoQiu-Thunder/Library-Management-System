@@ -114,6 +114,10 @@ public class Library implements Writable {
         return false;
     }
 
+    public void removeBook(String title) {
+        books.removeIf(book -> book.getTitle().equals(title));
+    }
+
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
