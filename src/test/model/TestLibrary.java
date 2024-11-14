@@ -98,4 +98,27 @@ public class TestLibrary {
         assertTrue(library.returnBook("To Kill a Mockingbird"));
         assertFalse(book2.isBorrowed());
     }
+
+    @Test
+    void testRemoveBook() {
+        List<Book> avaliableBooks = library.getAvailableBooks();
+        List<Book> books = library.getAvailableBooks();
+        assertEquals(avaliableBooks, books);
+        library.removeBook("1984");
+        avaliableBooks = library.getAvailableBooks();
+        books.remove(book1);
+        assertEquals(avaliableBooks, books);
+    }
+
+    @Test
+    void testRemoveBookDoNothing() {
+        List<Book> avaliableBooks = library.getAvailableBooks();
+        List<Book> books = library.getAvailableBooks();
+        assertEquals(avaliableBooks, books);
+        library.removeBook("14");
+        avaliableBooks = library.getAvailableBooks();
+        assertEquals(avaliableBooks, books);
+        books.remove(book1);
+        assertNotEquals(avaliableBooks, books);
+    }
 }

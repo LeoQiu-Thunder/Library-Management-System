@@ -114,6 +114,7 @@ public class Library implements Writable {
         return false;
     }
 
+    // EFFECTS: remove the book with the given title, if no such book do nothing
     public void removeBook(String title) {
         books.removeIf(book -> book.getTitle().equals(title));
     }
