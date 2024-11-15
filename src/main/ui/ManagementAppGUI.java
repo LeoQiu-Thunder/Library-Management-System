@@ -19,6 +19,7 @@ public class ManagementAppGUI {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/libraryManagement.json";
+    private Image backgroundImage;
 
     // EFFECTS: initializes the library, and draws the graph.
     public ManagementAppGUI() {
@@ -29,31 +30,67 @@ public class ManagementAppGUI {
     }
 
     // MODIFIES: this
+    // EFFECTS: Load the background image
+    private void loadBackgroundImage() {
+        ImageIcon originalIcon = new ImageIcon("resources/images/library.jpg");
+        backgroundImage = originalIcon.getImage().getScaledInstance(1000, 600, Image.SCALE_SMOOTH);
+    }
+
+    // MODIFIES: this
     // EFFECTS: Initialize the GUI as normally shown, user interface components
-    public void initialize() {
+    private void initialize() {
+        // Set up the main frame
         this.frame = new JFrame();
         this.frame.setTitle("Library Management System");
         this.frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        this.frame.setSize(1000, 400);
+        this.frame.setSize(1000, 600);
         this.frame.setResizable(true);
-        this.frame.setLayout(new BorderLayout());
 
-        menuPanel();
+        loadBackgroundImage();
+
+        // Create the panel with a background image
+        JPanel contentPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+            }
+        };
+        contentPanel.setLayout(new BorderLayout());
+        contentPanel.setOpaque(false);
+
+        menuPanel(contentPanel);
+        bookListPanel(contentPanel);
+
+        this.frame.setContentPane(contentPanel);
         this.frame.setVisible(true);
     }
 
     // EFFECTS: Initialize Menu Panel for buttons
-    private void menuPanel() {
+    private void menuPanel(JPanel contentPanel) {
         JPanel menuPanelA = new JPanel();
         menuPanelA.setLayout(new GridLayout(1, 6));
+        menuPanelA.setOpaque(false);
 
-        // Adding buttons to the menuPanel as an example
-        JButton addBookButton = new JButton("Add Book");
-        JButton removeBookButton = new JButton("Remove Book");
-        JButton viewBooksButton = new JButton("View Avaliable Books");
-        JButton filterBooksButton = new JButton("Filter Books");
-        JButton saveLibraryButton = new JButton("Save Library");
-        JButton loadLibraryButton = new JButton("Load Library");
+        ImageIcon bookIcon = new ImageIcon(
+                new ImageIcon("resources/images/book.png").getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH));
+        ImageIcon saveIcon = new ImageIcon(
+                new ImageIcon("resources/images/save.png").getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH));
+        ImageIcon loadIcon = new ImageIcon(
+                new ImageIcon("resources/images/load.png").getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH));
+
+        getLoadLibraryButton(contentPanel, menuPanelA, bookIcon, saveIcon, loadIcon);
+    }
+
+    // EFFECTS: Adding buttons to the menuPanel as an example
+    private void getLoadLibraryButton(JPanel contentPanel, JPanel menuPanelA, ImageIcon bookIcon, ImageIcon saveIcon,
+            ImageIcon loadIcon) {
+        JButton addBookButton = new JButton("Add Book", bookIcon);
+        JButton removeBookButton = new JButton("Remove Book", bookIcon);
+        JButton viewBooksButton = new JButton("View Avaliable Books", bookIcon);
+        JButton filterBooksButton = new JButton("Filter Books", bookIcon);
+        JButton saveLibraryButton = new JButton("Save Library", saveIcon);
+        JButton loadLibraryButton = new JButton("Load Library", loadIcon);
 
         menuPanelA.add(addBookButton);
         menuPanelA.add(removeBookButton);
@@ -62,8 +99,8 @@ public class ManagementAppGUI {
         menuPanelA.add(saveLibraryButton);
         menuPanelA.add(loadLibraryButton);
 
-        this.frame.add(menuPanelA, BorderLayout.NORTH);
-        bookListPanel();
+        contentPanel.add(menuPanelA, BorderLayout.NORTH);
+
         addBookButton.addActionListener(e -> addBookAction());
         removeBookButton.addActionListener(e -> removeBookAction());
         viewBooksButton.addActionListener(e -> viewBooksAction());
@@ -73,11 +110,16 @@ public class ManagementAppGUI {
     }
 
     // EFFECTS: Display the Booklist Panel with Scroll bar
-    private void bookListPanel() {
+    private void bookListPanel(JPanel contentPanel) {
         bookListModel = new DefaultListModel<>();
         bookList = new JList<>(bookListModel);
+        bookList.setFont(new Font("Arial", Font.PLAIN, 16));
+        bookList.setOpaque(false);
+        bookList.setBackground(new Color(0, 0, 0, 0));
         JScrollPane scrollPane = new JScrollPane(bookList);
-        this.frame.add(scrollPane, BorderLayout.CENTER);
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setOpaque(false);
+        contentPanel.add(scrollPane, BorderLayout.CENTER);
     }
 
     // MODIFIES: this
