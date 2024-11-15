@@ -61,6 +61,7 @@ public class ManagementAppGUI {
 
         menuPanel(contentPanel);
         bookListPanel(contentPanel);
+        loadBackgroundImage();
 
         this.frame.setContentPane(contentPanel);
         this.frame.setVisible(true);
