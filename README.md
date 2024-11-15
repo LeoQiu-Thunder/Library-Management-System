@@ -33,7 +33,7 @@ src/main/ui/MainGUI.java
 
 # Instructions for End User
 - You can generate the first required action related to the user story `"adding multiple books to the library"` by clicking on the `"Add Book"` button and entering the details of the book.
-- You can generate the second required action related to the user story `"adding multiple books to the library"` by clicking on the "Remove Book" button and entering the title of the book you want to remove.
+- You can generate the second required action related to the user story `"adding multiple books to the library"` by clicking on the `"Remove Book"` button and entering the title of the book you want to remove.
 - You can locate my visual component by viewing the book list panel displayed in the center of the application window.
 - You can save the state of my application by clicking on the `"Save Library"` button in the menu panel.
 - You can reload the state of my application by clicking on the `"Load Library"` button in the menu panel.
