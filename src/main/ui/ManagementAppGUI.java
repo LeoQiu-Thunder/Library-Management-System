@@ -186,7 +186,10 @@ public class ManagementAppGUI {
             jsonWriter.open();
             jsonWriter.write(library);
             jsonWriter.close();
-            JOptionPane.showMessageDialog(this.frame, "Library saved successfully!");
+
+            ImageIcon saveGifIcon = new ImageIcon("resources/images/save_success.gif");
+            JOptionPane.showMessageDialog(this.frame, "Library saved successfully!", "Save Successful",
+                    JOptionPane.INFORMATION_MESSAGE, saveGifIcon);
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this.frame, "Unable to write into file: " + JSON_STORE);
         }
@@ -201,7 +204,11 @@ public class ManagementAppGUI {
             for (Book book : library.getAvailableBooks()) {
                 bookListModel.addElement(book.getTitle() + " by " + book.getAuthor() + " (" + book.getGenre() + ")");
             }
-            JOptionPane.showMessageDialog(this.frame, "Library loaded successfully.");
+
+            ImageIcon loadGifIcon = new ImageIcon(
+                    "resources/images/load_success.gif");
+            JOptionPane.showMessageDialog(this.frame, "Library loaded successfully.", "Load Successful",
+                    JOptionPane.INFORMATION_MESSAGE, loadGifIcon);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this.frame, "Unable to read from file: " + JSON_STORE);
         }
