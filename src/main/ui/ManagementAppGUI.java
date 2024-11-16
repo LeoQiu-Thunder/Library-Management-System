@@ -137,6 +137,7 @@ public class ManagementAppGUI {
             library.addBook(book);
             bookListModel
                     .addElement(book.getTitle() + " by " + book.getAuthor() + " type:" + " (" + book.getGenre() + ")");
+            JOptionPane.showMessageDialog(this.frame, "Book added successfully.");
         } else {
             JOptionPane.showMessageDialog(this.frame, "Invalid! Please enter valid book details.");
         }
@@ -146,8 +147,9 @@ public class ManagementAppGUI {
     // EFFECTS: remove a book from library existing
     private void removeBookAction() {
         String title = JOptionPane.showInputDialog(this.frame, "Enter book title you want to remove:");
-        if (title != null && !title.isEmpty()) {
+        if (title != null && !title.isEmpty() && library.searchBookByTitle(title) != null) {
             library.removeBook(title);
+            JOptionPane.showMessageDialog(this.frame, "Book removed successfully.");
         } else {
             JOptionPane.showMessageDialog(this.frame, "Invalid! Please enter valid book title already in the library.");
         }
