@@ -2,10 +2,14 @@ package ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import model.Book;
+import model.EventLog;
+import model.Event;
 import model.Library;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -65,6 +69,26 @@ public class ManagementAppGUI {
 
         this.frame.setContentPane(contentPanel);
         this.frame.setVisible(true);
+
+        windowListen();
+    }
+
+    // Effects: Added windowClosingListener print event log
+    private void windowListen() {
+        this.frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLog(EventLog.getInstance());
+            }
+        });
+    }
+
+    // Effects: Print the event log to the console after app is closing
+    private void printEventLog(EventLog el) {
+        System.out.println("\nApplication Event Log: ");
+        for (Event next : el) {
+            System.out.println(next.toString() + "\n");
+        }
     }
 
     // EFFECTS: Initialize Menu Panel for buttons
