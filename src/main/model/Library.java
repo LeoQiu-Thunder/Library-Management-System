@@ -16,6 +16,7 @@ import persistence.Writable;
  */
 public class Library implements Writable {
     private List<Book> books; // collection of books in the library
+    private int step;
 
     /**
      * Constructs a new library with an empty collection of books.
@@ -25,16 +26,18 @@ public class Library implements Writable {
      */
     public Library() {
         books = new ArrayList<>();
+        step = 0;
     }
 
     /**
-     * Adds a new book to the library's collection.
+     * Adds a new book to the library's collection and logs the event.
      * 
      * MODIFIES: this
-     * EFFECTS: the given book is added to the library's collection.
+     * EFFECTS: the given book is added to the library's collection and logs the event.
      */
     public void addBook(Book book) {
         this.books.add(book);
+        EventLog.getInstance().logEvent(new Event("Step "+ step++ +": " +  "Book added: " + book.getTitle()));
     }
 
     // EFFECTS: returns an unmodifiable list of books in this library
@@ -55,6 +58,10 @@ public class Library implements Writable {
             if (!book.isBorrowed()) {
                 avaliableBooks.add(book);
             }
+        }
+        EventLog.getInstance().logEvent(new Event("Step "+ step++ +": " + "Check for avaliable books"));
+        if(avaliableBooks.isEmpty()) {
+            EventLog.getInstance().logEvent(new Event("Library is empty now!"));
         }
         return avaliableBooks;
     }
@@ -77,12 +84,10 @@ public class Library implements Writable {
     }
 
     /**
-     * Borrows a book from the library by its title.
-     * 
      * REQUIRES: title is a non-empty string
      * MODIFIES: the borrowed status of the book
      * EFFECTS:
-     * - marks the book with the given title as borrowed if available;
+     * - marks the book with the given title as borrowed if available and logs the event;
      * - returns true if the book was successfully borrowed, false if the book
      * is already borrowed or not found.
      */
@@ -90,18 +95,17 @@ public class Library implements Writable {
         Book book = searchBookByTitle(title);
         if (book != null && !book.isBorrowed()) {
             book.borrowBook();
+            EventLog.getInstance().logEvent(new Event("Step "+ step++ +": " + "Book borrowed: " + book.getTitle()));
             return true;
         }
         return false;
     }
 
-    /**
-     * Returns a book to the library by its title.
-     * 
+    /** 
      * REQUIRES: title is a non-empty string
      * MODIFIES: the borrowed status of the book
      * EFFECTS:
-     * - marks the book with the given title as returned if it was borrowed;
+     * - marks the book with the given title as returned if it was borrowed and logs the event;
      * - returns true if the book was successfully returned, false if the book
      * was not borrowed or not found.
      */
@@ -109,14 +113,24 @@ public class Library implements Writable {
         Book book = searchBookByTitle(title);
         if (book != null && book.isBorrowed()) {
             book.returnBook();
+            EventLog.getInstance().logEvent(new Event("Step "+ step++ +": " + "Book returned: " + book.getTitle()));
             return true;
         }
         return false;
     }
 
-    // EFFECTS: remove the book with the given title, if no such book do nothing
+    /**
+     * Removes the book with the given title from the library and logs the event.
+     * 
+     * MODIFIES: this
+     * EFFECTS: remove the book with the given title, if no such book do nothing, and logs the event.
+     */
     public void removeBook(String title) {
-        books.removeIf(book -> book.getTitle().equals(title));
+        Book book = searchBookByTitle(title);
+        if (book != null) {
+            books.remove(book);
+            EventLog.getInstance().logEvent(new Event("Step "+ step++ +": " + "Book removed: " + book.getTitle()));
+        }
     }
 
     @Override
