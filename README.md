@@ -37,3 +37,33 @@ src/main/ui/MainGUI.java
 - You can locate my visual component by viewing the book list panel displayed in the center of the application window.
 - You can save the state of my application by clicking on the `"Save Library"` button in the menu panel.
 - You can reload the state of my application by clicking on the `"Load Library"` button in the menu panel.
+
+# Phase 4: Task 2
+- Application Event Log for console app:
+
+Step 0: Book added: The Great Gatsby
+Step 1: Book added: 1984
+Step 2: Book added: To Kill a Mockingbird
+Step 3: Book borrowed: 1984
+Step 4: Check for available books
+Step 5: Book returned: 1984
+Step 6: Book borrowed: 1984
+Step 7: Book borrowed: The Great Gatsby
+Step 8: Book borrowed: To Kill a Mockingbird
+Step 9: Check for available books
+Library is empty now!
+
+
+- Application Event Log for GUI:
+
+Application Event Log: 
+Step 0: Book added: 1984
+Step 1: Book added: The Great Gatsby
+Step 2: Book removed: 1984
+Step 3: Check for avaliable books
+Step 4: Book removed: The Great Gatsby
+Step 5: Check for avaliable books
+Library is empty now!
+Step 6: Book added: 1984
+Step 7: Check for avaliable books
+
